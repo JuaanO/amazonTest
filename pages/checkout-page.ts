@@ -1,35 +1,10 @@
-import { Locator, Page } from "@playwright/test";
+import { Page } from "@playwright/test";
 import { faker } from "@faker-js/faker";
+import { HelperBase } from "./helperBase";
 
-export class CheckOutPage {
-   readonly page: Page;
-   readonly createAccount: Locator;
-   readonly buttonContinue: Locator;
-   readonly inputEmail: Locator;
-   readonly inputName: Locator;
-   readonly inputPassword: Locator;
-   readonly inputRenterPassword: Locator;
-   readonly buttonVerifyEmail: Locator;
-
+export class CheckOutPage extends HelperBase {
    constructor(page: Page) {
-      this.page = page;
-      this.createAccount = page.getByRole("button", {
-         name: "Proceed to create an account",
-      });
-      this.buttonContinue = page.getByRole("button", { name: "Continue" });
-      this.inputEmail = page.getByRole("textbox", {
-         name: "Enter mobile number or email",
-      });
-      this.inputName = page.getByRole("textbox", { name: "Your name" });
-      this.inputPassword = page.getByRole("textbox", {
-         name: "Password (at least 6 characters)",
-      });
-      this.inputRenterPassword = page.getByRole("textbox", {
-         name: "Re-enter password",
-      });
-      this.buttonVerifyEmail = page.getByRole("button", {
-         name: "Continue Verify mobile number Verify e-mail",
-      });
+      super(page);
    }
 
    async signOnAmazon(username: string, password: string) {

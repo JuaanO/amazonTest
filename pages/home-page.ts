@@ -1,29 +1,9 @@
 import { Locator, Page, expect } from "@playwright/test";
+import { HelperBase } from "./helperBase";
 
-export class HomePage {
-   readonly page: Page;
-   readonly searchProductLocator: Locator;
-   readonly buttonsearchProduct: Locator;
-   readonly buttonAccept: Locator;
-   readonly buttonContinueShopping: Locator;
-
+export class HomePage extends HelperBase {
    constructor(page: Page) {
-      this.page = page;
-      this.searchProductLocator = page.getByRole("searchbox", {
-         name: "Search Amazon.es",
-      });
-      this.buttonsearchProduct = page.getByRole("button", {
-         name: "Go",
-         exact: true,
-      });
-      this.buttonAccept = page.getByRole("button", { name: "Accept" });
-      this.buttonContinueShopping = page.getByRole("button", {
-         name: "Seguir comprando",
-      });
-   }
-
-   async goto() {
-      await this.page.goto("https://www.amazon.es/");
+      super(page);
    }
 
    async searchProducts(productName: string) {

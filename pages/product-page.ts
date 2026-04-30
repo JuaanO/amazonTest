@@ -1,26 +1,9 @@
-import { Locator, Page } from "@playwright/test";
+import { Page } from "@playwright/test";
+import { HelperBase } from "./helperBase";
 
-export class ProductPage {
-   readonly page: Page;
-   readonly buttonAddToCart: Locator;
-   readonly buttonNotToAddProtection: Locator;
-   readonly buttonToAddProtection: Locator;
-   readonly buttonToCheckout: Locator;
-
+export class ProductPage extends HelperBase {
    constructor(page: Page) {
-      this.page = page;
-      this.buttonAddToCart = page.getByRole("button", {
-         name: "Add to basket",
-      });
-      this.buttonNotToAddProtection = page.getByRole("button", {
-         name: "No, thank you",
-      });
-      this.buttonToAddProtection = page.getByRole("button", {
-         name: "Add protection",
-      });
-      this.buttonToCheckout = page.getByRole("button", {
-         name: "Proceed to Checkout (1 item) Check out Amazon Basket",
-      });
+      super(page);
    }
 
    async addToCart() {
